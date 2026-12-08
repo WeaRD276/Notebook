@@ -12,7 +12,7 @@ struct Line
 	{
 		return MP(a, b) < MP(l.a, l.b);
 	}
-	bool operator<(int x) const
+	bool operator<(ll x) const
 	{
 		return xLast < x;
 	}

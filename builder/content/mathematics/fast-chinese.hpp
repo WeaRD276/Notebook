@@ -3,7 +3,7 @@
  * $\rightarrow x$ or -1.
  * Time: O(n\log(\text{lcm}(p_i)))
  */
-ll fastChinese(vector<ll> m, vector<ll> p)
+ll fastChinese(VL m, VL p)
 {
 	assert(sz(m) == sz(p));
 	ll aa = p[0];

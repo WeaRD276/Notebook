@@ -29,7 +29,7 @@ VI newton(VI a, int k)
 		FOR(i, 0, pw / 2)
 			F[i] = add(F[i], Qk[i]);
 			//F = Q - x * Q * Q
-		FOR(i, 0, min(pw, SZ(a)))
+		FOR(i, 0, min(pw, sz(a)))
 			F[i] = sub(F[i], a[i]);
 			//F = Q - x * Q * Q - A
 		

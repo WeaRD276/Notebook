@@ -49,7 +49,7 @@ void fft(VI& a, bool inverse)
 	{
 		int m = binPow(sz(a), MOD - 2);
 		FOR(i, 0, sz(a))
-			// a[i] /= SZ(a);
+			// a[i] /= sz(a);
 			a[i] = mult(a[i], m); 
 	}
 }

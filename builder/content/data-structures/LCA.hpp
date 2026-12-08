@@ -7,22 +7,22 @@ struct LCA
     VI D;
     SparseTable st;
 
-    LCA(const vector<vector<int>>& adj, int root)
+    LCA(const vector<VI>& g, int root)
     {
-        n = sz(adj);
+        n = sz(g);
         I = VI(n);
         RI = VI(n);
         D = VI(n, -1);
         M = VI(2 * n, -1);
         int ctr = 0;
-        vector<int> a;
+        VI a;
         function<void(int, int, int)> preorder = [&](int v, int pr, int d)
         {
             I[v] = ctr++;
             RI[I[v]] = v;
             a.pb(I[v]);
 			D[v] = d;
-            for(auto to: adj[v])
+            for(auto to: g[v])
             {
                 if(to != pr)
                 {

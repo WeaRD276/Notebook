@@ -6,7 +6,7 @@
  * Otherwise, returns the path in the form (vertices, edges) with vertices containing $m + 1$ elements and edges containing $m$ elements.
  * If you need an Eulerian cycle, check vertices[0] = vertices.back().
  */
-// f14a40 for undirected
+// 2cfa11 for undirected
 tuple<bool, int, int> checkDirected(vector<vector<pii>>& g)
 {
 	int n = sz(g), v1 = -1, v2 = -1;
@@ -60,7 +60,7 @@ pair<VI, VI> hierholzer(vector<vector<pii>> g, int m)
 	{
 		g[v1].pb({v2, m});
 		// uncomment if undirected
-		//g[v2].PB({v1, m});
+		//g[v2].pb({v1, m});
 		m++;
 	}
 	deque<pii> d;
