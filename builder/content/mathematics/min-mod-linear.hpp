@@ -2,7 +2,7 @@
  * Description: Finds $\min \{(ax + b) \mod m \ | \ 0 \le x < n\}$.
  * Time: O(\log m).
  */
-int minModLinear(ll n, ll m, ll a, ll b)
+ll minModLinear(ll n, ll m, ll a, ll b)
 {
 	ll res = m;
 	while (n > 0)
