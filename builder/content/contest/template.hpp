@@ -1,7 +1,7 @@
-// hash = b76baa
+// hash = 6dbcb0
 // hash of hash = d23fe0
 
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 
 #define sz(x) (int)(x).size()
@@ -10,13 +10,13 @@ using namespace std;
 #define pb push_back
 #define x first
 #define y second
-#define FOR(i, a, b) for(int i = (a); i < (b); ++i)
-#define RFOR(i, a, b) for(int i = (a) - 1; i >= (b); --i)
+#define FOR(i,a,b) for(int i = (a); i < (b); ++i)
+#define RFOR(i,a,b) for(int i = (a) - 1; i >= (b); --i)
 #define MP make_pair
 
+typedef string str;
 typedef long long ll;
 typedef double db;
-typedef long double LD;
 typedef pair<int, int> pii;
 typedef pair<db, db> pdd;
 typedef pair<ll, ll> pll;
@@ -46,10 +46,9 @@ int32_t main()
 	{
 		if (solve())
 			break;
-		
-		//#ifdef ONPC
-			//cerr << "_____________________________\n";
-		//#endif
+		#ifdef ONPC
+			cerr << "__________________________\n";
+		#endif
 	}
 	#ifdef ONPC
 		cerr << "\nfinished in " << clock() * 1. / CLOCKS_PER_SEC << " sec\n";
