@@ -28,7 +28,7 @@ void fft(VI& a, bool inverse)
 	}
 	for(int len = 2; len <= sz(a); len *= 2)
 	{
-		// int diff = inv ? LEN - LEN / len : LEN / len;
+		// int diff = inverse ? LEN - LEN / len : LEN / len;
 		int ml = binPow(inverse ? IGEN : GEN, LEN / len);
 		for(int i = 0; i < sz(a); i += len)
 		{
