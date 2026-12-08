@@ -1,0 +1,18 @@
+\section*{DP optimizations}
+\textbf{Divide and conquer.} $dp_j = \min_{k < j} (prv_k + C(k, j))$.
+If $C(a, c) + C(b, d) \le C(a, d) + C(b, c)$ for $a \le b \le c \le d$ (quadrangle inequality),
+the optimal $k$ does not decrease when $j$ grows.
+Call \texttt{dncLayer} once per layer: $O(n \log n)$ per layer.
+
+\textbf{Knuth.} $dp_{i, j} = \min_{i \le k < j} (dp_{i, k} + dp_{k + 1, j}) + C(i, j)$, $dp_{i, i} = 0$.
+If $C$ satisfies the quadrangle inequality and $C(b, c) \le C(a, d)$ for $a \le b \le c \le d$,
+then $opt_{i, j - 1} \le opt_{i, j} \le opt_{i + 1, j}$.
+Go by increasing $j - i$ and try only $k$ in this range: $O(n^2)$ in total.
+
+\textbf{Aliens trick.} Let $F(k)$ be the answer with exactly $k$ parts, convex in $k$
+(true for splitting into segments with a cost satisfying the quadrangle inequality).
+Add a penalty $\lambda$ for every part and solve without the limit on the number of parts,
+comparing pairs (value, number of parts):
+$G(\lambda)$ is the value and $cnt(\lambda)$ is the fewest parts among the optimal solutions.
+Binary search the smallest integer $\lambda \in [-M, M]$ with $cnt(\lambda) \le k$,
+where $M \ge |F(i + 1) - F(i)|$ for all $i$. Then $F(k) = G(\lambda) - \lambda k$.
