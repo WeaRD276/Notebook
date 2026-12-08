@@ -18,7 +18,7 @@ bool millerRabin(ll n)
 	{
 		if (b >= n)
 			break;
-		b = binpow(b, d, n);
+		b = binPow(b, d, n);
 		if (b == 1)
 			continue;
 		bool ok = false;

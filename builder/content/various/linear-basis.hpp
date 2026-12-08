@@ -12,7 +12,7 @@ struct LinearBasis
 
     void insert(bitset<MAX_BITS> x)
     {
-        for (int i = MAX_BITS - 1; i >= 0; --i)
+        RFOR (i, MAX_BITS, 0)
         {
             if (!x[i]) continue;
             if (basis[i].none())
@@ -27,7 +27,7 @@ struct LinearBasis
 
     bool canRepresent(bitset<MAX_BITS> x)
     {
-		RFOR(i,MAX_BITS,0)
+		RFOR (i, MAX_BITS, 0)
             if (x[i]) x ^= basis[i];
         return x.none();
     }
@@ -35,7 +35,7 @@ struct LinearBasis
     bitset<MAX_BITS> getMaxXOR()
     {
         bitset<MAX_BITS> res;
-		RFOR(i,MAX_BITS,0)
+		RFOR (i, MAX_BITS, 0)
         {
 			if ((res ^ basis[i]).to_ullong() > res.to_ullong())
                 res ^= basis[i];

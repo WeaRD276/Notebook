@@ -42,15 +42,22 @@ struct Graph
 		FOR(i, 0, n + 1)
 			assert(mate[i] == 0);
 		int mt = 0;
-		DSU dsu(n + 1);
 		FOR(u, 1, n + 1)
 		{
 			if (mate[u] != 0)
 				continue;
+			DSU dsu(n + 1);
+			auto attach = [&](int a, int b)
+			{
+				a = dsu.find(a);
+				b = dsu.find(b);
+				dsu.par[a] = b;
+				return a != b;
+			};
 			fill(all(label), -1);
 			iota(all(fir), 0);
 			label[u] = 0;
-			dsu.unite(u, 0);
+			attach(u, 0);
 			queue<int> q;
 			q.push(u);
 			while (!q.empty())
@@ -74,7 +81,7 @@ struct Graph
 						if (label[v] < 0)
 						{
 							label[v] = x;
-							dsu.unite(v, y);
+							attach(v, y);
 							q.push(v);
 						}
 					}
@@ -105,7 +112,7 @@ struct Graph
 								v = fir[dsu.find(label[mate[v]])])
 							{
 								label[v] = edgeLabel;
-								if (dsu.unite(v, join))
+								if (attach(v, join))
 									fir[dsu.find(join)] = join;
 								q.push(v);
 							}

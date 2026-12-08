@@ -1,32 +1,30 @@
-// Example of (Sum + Range Add) with Lazy Segment Tree
-struct S
+// Example: sum on range, add on range
+struct Node
 {
-    long long sum;
-    int len;
+	ll sum = 0;
+	int len = 0;
 };
 
-using F = long long;
+struct Tag
+{
+	ll add = 0;
+};
 
-S op(S a, S b)
-{ 
-    return {a.sum + b.sum, a.len + b.len};
+Node op(const Node& l, const Node& r)
+{
+	return {l.sum + r.sum, l.len + r.len};
 }
 
-S e(){
-    return {0, 0}; 
+Node act(const Node& v, const Tag& tg)
+{
+	return {v.sum + tg.add * v.len, v.len};
 }
 
-S mapping(F f, S x) { 
-    return {x.sum + f * x.len, x.len}; 
+Tag compose(const Tag& a, const Tag& b)
+{
+	return {a.add + b.add};
 }
-
-F composition(F f, F g) { 
-    return f + g;
-}
-
-F id() {
-    return 0;
-}
-
-vector<S> v(n, {0, 1}); // each segment length = 1 initially
-LazySegTree<S, op, e, F, mapping, composition, id> seg(v);
+// leaves must have len = 1
+// LazySegTree st(vector<Node>(n, {0, 1}));
+// st.upd(l, r, {x});
+// st.query(l, r).sum;
