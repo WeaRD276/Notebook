@@ -7,7 +7,7 @@ ll floorSum(ll n, ll m, ll a, ll b)
 	ll ans = 0;
 	while (true)
 	{
-		ans += (a / m) * n * (n - 1) / 2 + (b / m) * n;
+		ans += n * (n - 1) / 2 * (a / m) + (b / m) * n;
 		a %= m;
 		b %= m;
 		if (a == 0)

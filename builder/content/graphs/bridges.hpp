@@ -16,8 +16,10 @@ void dfs(int v, int p = -1)
         {
             dfs(to, v);
             mtin[v] = min(mtin[v], mtin[to]);
-            if (low[to] > tin[v])
-                // v - to is bridge
+            if (mtin[to] > tin[v])
+            {
+				// v - to is a bridge
+			}
         }
     }
 }
