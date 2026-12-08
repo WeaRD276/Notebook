@@ -18,49 +18,49 @@ For a forest graph with connected components of sizes $s_0, \dots, s_{k - 1}$,
 the number of ways to add edges to make a spanning tree is equal to:
 $ n^{k - 2} \cdot \prod s_i$
 
-\section*{Chromatic polynomial}
-For a graph $G$, $\chi(G, \lambda) = \chi(\lambda)$ counts the number of its vertex $\lambda$-colorings.
-There is a unique polynomial $\chi(\lambda)$. Deletion-contraction:
-\begin{itemize}
-\item The graph $G/uv$ is obtained by merging $u$ and $v$.
-\item The graph $G - uv$ is obtained by deleting the edge $uv$.
-\item $\chi(G, \lambda) = \chi(G - uv, \lambda) - \chi(G/uv, \lambda)$. 
-\end{itemize}
+%\section*{Chromatic polynomial}
+%For a graph $G$, $\chi(G, \lambda) = \chi(\lambda)$ counts the number of its vertex $\lambda$-colorings.
+%There is a unique polynomial $\chi(\lambda)$. Deletion-contraction:
+%\begin{itemize}
+%\item The graph $G/uv$ is obtained by merging $u$ and $v$.
+%\item The graph $G - uv$ is obtained by deleting the edge $uv$.
+%\item $\chi(G, \lambda) = \chi(G - uv, \lambda) - \chi(G/uv, \lambda)$. 
+%\end{itemize}
 
-\begin{tabular}{|c|c|}
-\hline
-$G$ is tree & $\chi(\lambda) = \lambda(\lambda - 1)^{n - 1}$ \\
-\hline
-$G$ is cycle $C_n$ & $\chi(\lambda) = (\lambda - 1)^n + (-1)^n(\lambda - 1)$\\
-\hline
-\end{tabular} 
+%\begin{tabular}{|c|c|}
+%\hline
+%$G$ is tree & $\chi(\lambda) = \lambda(\lambda - 1)^{n - 1}$ \\
+%\hline
+%$G$ is cycle $C_n$ & $\chi(\lambda) = (\lambda - 1)^n + (-1)^n(\lambda - 1)$\\
+%\hline
+%\end{tabular} 
  
-\begin{proposition}
-    $\chi(\lambda)$ is equal to the number of pairs $(\sigma, O)$, 
-    where $\sigma$ is any map $\sigma : V \rightarrow \{1, \dots, \lambda\}$ and $O$ is an orientation of $G$, 
-    subject to the two conditions:
-    \begin{itemize}
-        \item The orientation $O$ is acyclic.
-        \item If $u \rightarrow v$ in $O$, then $\sigma (u) > \sigma (v)$.
-    \end{itemize}
-\end{proposition}
+%\begin{proposition}
+    %$\chi(\lambda)$ is equal to the number of pairs $(\sigma, O)$, 
+    %where $\sigma$ is any map $\sigma : V \rightarrow \{1, \dots, \lambda\}$ and $O$ is an orientation of $G$, 
+    %subject to the two conditions:
+    %\begin{itemize}
+        %\item The orientation $O$ is acyclic.
+        %\item If $u \rightarrow v$ in $O$, then $\sigma (u) > \sigma (v)$.
+    %\end{itemize}
+%\end{proposition}
 
-Define $\overline{\chi}(\lambda)$ to be the number of pairs $(\sigma, O)$, 
-where $\sigma$ is any map $\sigma : V \rightarrow \{1, \dots, \lambda\}$ and $O$ is an orientation of $G$, 
-subject to the two conditions:
-\begin{itemize}
-\item The orientation $O$ is acyclic.
-\item If $u \rightarrow v$ in $O$, then $\sigma (u) \ge \sigma (v)$.
-\end{itemize}
+%Define $\overline{\chi}(\lambda)$ to be the number of pairs $(\sigma, O)$, 
+%where $\sigma$ is any map $\sigma : V \rightarrow \{1, \dots, \lambda\}$ and $O$ is an orientation of $G$, 
+%subject to the two conditions:
+%\begin{itemize}
+%\item The orientation $O$ is acyclic.
+%\item If $u \rightarrow v$ in $O$, then $\sigma (u) \ge \sigma (v)$.
+%\end{itemize}
 
-\begin{theorem}
-    Suppose that $|V| = n$. Then for all non-negative integers $\lambda$ holds:
-    $$\overline{\chi}(\lambda) = (-1)^n \chi(-\lambda)$$
-\end{theorem}
+%\begin{theorem}
+    %Suppose that $|V| = n$. Then for all non-negative integers $\lambda$ holds:
+    %$$\overline{\chi}(\lambda) = (-1)^n \chi(-\lambda)$$
+%\end{theorem}
 
-\begin{corollary}
-    $(-1)^n \chi(G, -1)$ is equal to the number of acyclic orientations of $G$.
-\end{corollary}
+%\begin{corollary}
+    %$(-1)^n \chi(G, -1)$ is equal to the number of acyclic orientations of $G$.
+%\end{corollary}
 
 \section*{Kirchhoff's theorem}
 
