@@ -1,0 +1,10 @@
+\section*{Binomials modulo a prime}
+\textbf{Lucas.} If $n = \sum n_i p^i$ and $k = \sum k_i p^i$ in base $p$, then
+$C_n^k \equiv \prod C_{n_i}^{k_i} \pmod p$.
+
+\textbf{Legendre.} The power of $p$ in $n!$ is
+$\sum_{i \ge 1} \left\lfloor \frac{n}{p^i} \right\rfloor = \frac{n - s_p(n)}{p - 1}$,
+where $s_p(n)$ is the sum of digits of $n$ in base $p$.
+
+\textbf{Kummer.} The power of $p$ in $C_n^k$ is the number of carries
+when adding $k$ and $n - k$ in base $p$.

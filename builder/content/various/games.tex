@@ -1,0 +1,14 @@
+\section*{Games}
+\textbf{Sprague--Grundy.} $g(v) = \operatorname{mex} \{ g(u) : v \to u \}$, so $g = 0$ if there are no moves.
+The player to move loses iff $g(v) = 0$.
+For a sum of independent games $g = g_1 \oplus g_2 \oplus \dots \oplus g_m$.
+
+\textbf{Nim:} $g$ of a pile is its size.
+Taking $1, \dots, k$ from a pile: $g(n) = n \bmod (k + 1)$.
+
+\textbf{Mis\`ere Nim} (the player who takes the last one loses):
+if all piles are $\le 1$, the first player wins iff the number of non-empty piles is even;
+otherwise as normal Nim.
+
+\textbf{Staircase Nim} (move any number of coins from step $i \ge 1$ to step $i - 1$):
+the first player wins iff the xor of the piles on odd steps is not 0.
